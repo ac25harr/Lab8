@@ -1,3 +1,4 @@
+import java.util.Scanner;
 
 /**
  * Write a description of class ConvertToBinary here.
@@ -7,27 +8,33 @@
  */
 public class ConvertToBinary
 {
-    // instance variables - replace the example below with your own
-    private int x;
-
-    /**
-     * Constructor for objects of class ConvertToBinary
-     */
-    public ConvertToBinary()
-    {
-        // initialise instance variables
-        x = 0;
+    public static void main(String[] args){
+    Scanner input = new Scanner(System.in);
+    String userInput = "";
+    
+    while (!userInput.equalsIgnoreCase("done")){
+        System.out.print("Enter an Integer in [0, " + Integer.MAX_VALUE + "] or done to end: ");
+        userInput = input.nextLine();
+        if(!userInput.equalsIgnoreCase("done")){
+            int number = Integer.parseInt(userInput);
+            Stack<Integer> remainder = new Stack<Integer>();
+            if (number == 0){
+                remainder.push(0);
+            }
+            while (number > 0){
+                int digits = number % 2;
+                remainder.push(digits);
+                number = number / 2;
+            }
+            System.out.print("The equivalent binary number is: ");
+            while(!remainder.isEmpty()){
+                System.out.print(remainder.pop());
+            }
+            System.out.println();
+            System.out.println("Press Enter to continue");
+            input.nextLine();
+        }
     }
-
-    /**
-     * An example of a method - replace this comment with your own
-     *
-     * @param  y  a sample parameter for a method
-     * @return    the sum of x and y
-     */
-    public int sampleMethod(int y)
-    {
-        // put your code here
-        return x + y;
-    }
+    input.close();
+}
 }
