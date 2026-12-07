@@ -25,5 +25,19 @@ public class Stack<E> implements StackInterface<E>
         head = null;
     }
 
-    //add the required methods here
-}
+    public void push (E element){
+        head = new Node<E>(element, head);
+    }
+    
+    public E pop(){
+        if (head == null){
+            throw new java.util.EmptyStackException();
+        }
+        E value = head.value;
+        head = head.next;
+        return value;
+        
+    }
+    
+    }
+
