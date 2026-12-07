@@ -40,7 +40,7 @@ public class Stack<E> implements StackInterface<E>
     }
     public E peek(){
         if(head == null){
-            throw new java.util.EmptyStackException();
+            return null;
         }
         return head.value;
     }
@@ -62,5 +62,17 @@ public class Stack<E> implements StackInterface<E>
         }
         return -1;
     }
-    }
+    public String toString(){
+        String result = "";
+        Node<E> finger = head;
+        while (finger != null){
+            if(!result.equals("")){
+                result += " ";
+            }
+            result += finger.value;
+            finger = finger.next;
+        }
+        return result;
+            }
+        }
 
