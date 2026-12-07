@@ -50,5 +50,17 @@ public class Stack<E> implements StackInterface<E>
     public void clear(){
         head = null;
     }
+    public int search(Object obj){
+        Node<E> finger = head;
+        int position = 1;
+        while (finger != null){
+            if (finger.value == null ? obj == null : finger.value.equals(obj)){
+                return position;
+            }
+            finger = finger.next;
+            position++;
+        }
+        return -1;
+    }
     }
 
