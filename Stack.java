@@ -38,6 +38,17 @@ public class Stack<E> implements StackInterface<E>
         return value;
         
     }
-    
+    public E peek(){
+        if(head == null){
+            throw new java.util.EmptyStackException();
+        }
+        return head.value;
+    }
+    public boolean isEmpty(){
+        return head == null;
+    }
+    public void clear(){
+        head = null;
+    }
     }
 
